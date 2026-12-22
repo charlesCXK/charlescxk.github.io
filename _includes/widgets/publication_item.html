@@ -1,4 +1,21 @@
 {% assign item = include.item %}
+{% assign link_groups = "links,links_2,links_3" | split: "," %}
+{% capture publication_links %}
+    {% for group in link_groups %}
+        {% assign links = item[group] %}
+        {% if links and links != empty %}
+            <p class="small pb-0 mb-0 lh-125 text-muted abstract-links">
+                {% for link in links %}
+                    {% if link[1].url %}
+                        <a target="{{ link[1].target }}" href="{{ link[1].url }}">[{{ link[0] }}]</a>
+                    {% else %}
+                        [<a target="_blank" href="{{ link[1] }}">{{ link[0] }}</a>]
+                    {% endif %}
+                {% endfor %}
+            </p>
+        {% endif %}
+    {% endfor %}
+{% endcapture %}
 <div class="d-none d-md-block">
     <div class="row no-gutters {% unless include.hide_bottom_border %}border-bottom{% endunless %} border-gray">
         <div class="col-md-3 col-xl-2 mb-md-0 p-md-3">
@@ -13,36 +30,7 @@
             <p class="mt-0 mb-0 small">{% include widgets/author_list.html authors=item.authors %}</p>
             <p class="mt-0 mb-0 small">{{item.pub_pre}}<i>{{ item.pub }}</i>{{ item.pub_post }} {{ item.pub_date }} {{ item.pub_last }} <span data-semantic-scholar-id="{{ item.semantic_scholar_id }}"></span></p>
             <p class="mt-0 mb-0 small text-muted">{{ item.abstract }}</p>
-            
-            <!-- 允许将 links 分成 3行 -->
-            <p class="small pb-0 mb-0 lh-125 text-muted abstract-links">
-                {% for link in item.links %}
-                {% if link[1].url %}
-                <a target="{{ link[1]['target'] }}" href="{{ link[1]['url'] }}">[{{ link[0] }}]</a>
-                {% else %}
-                [<a target="_blank" href="{{ link[1] }}">{{ link[0] }}</a>]
-                {% endif %}
-                {% endfor %}
-            </p>
-            <p class="small pb-0 mb-0 lh-125 text-muted abstract-links">
-                {% for link in item.links_2 %}
-                {% if link[1].url %}
-                <a target="{{ link[1]['target'] }}" href="{{ link[1]['url'] }}">[{{ link[0] }}]</a>
-                {% else %}
-                [<a target="_blank" href="{{ link[1] }}">{{ link[0] }}</a>]
-                {% endif %}
-                {% endfor %}
-            </p>
-            <p class="small pb-0 mb-0 lh-125 text-muted abstract-links">
-                {% for link in item.links_3 %}
-                {% if link[1].url %}
-                <a target="{{ link[1]['target'] }}" href="{{ link[1]['url'] }}">[{{ link[0] }}]</a>
-                {% else %}
-                [<a target="_blank" href="{{ link[1] }}">{{ link[0] }}</a>]
-                {% endif %}
-                {% endfor %}
-            </p>
-
+            {{ publication_links }}
         </div>
     </div>
 </div>
@@ -56,16 +44,7 @@
                 <p class="mt-0 mb-0 small">{% include widgets/author_list.html authors=item.authors %}</p>
                 <p class="mt-0 mb-0 small">{{item.pub_pre}}<i>{{ item.pub }}</i>{{ item.pub_post }} {{ item.pub_date }} {{ item.pub_last }} <span data-semantic-scholar-id="{{ item.semantic_scholar_id }}"></span></p>
                 <p class="mt-0 mb-0 small text-muted">{{ item.abstract }}</p>
-                
-                <p class="small pb-0 mb-0 lh-125 text-muted abstract-links">
-                    {% for link in item.links %}
-                    {% if link[1].url %}
-                    <a target="{{ link[1]['target'] }}" href="{{ link[1]['url'] }}">[{{ link[0] }}]</a>
-                    {% else %}
-                    <a target="_blank" href="{{ link[1] }}">[{{ link[0] }}]</a>
-                    {% endif %}
-                    {% endfor %}
-                </p>
+                {{ publication_links }}
             </div>
         </div>
     </div>

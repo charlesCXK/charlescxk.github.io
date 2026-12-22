@@ -21,8 +21,7 @@ linkedin: 小康-陈-03a149120
 short_bio_text_justify: false
 short_bio: >-
     <p>
-      I am currently a technical staff member at &nbsp; <img src="assets/images/badges/deepseek.png" style="width: 18px;" class=""> <a href="https://www.deepseek.com/" target="_blank">DeepSeek AI</a>, driving the multimodal evolution of our foundational models. 
-      My work spans across multimodal pre-training and post-training, focusing on advancing the multimodal capabilities of DeepSeek's large language models (LLMs).  
+      I am a technical staff member at &nbsp; <img src="assets/images/badges/deepseek.png" style="width: 18px;" class=""> <a href="https://www.deepseek.com/" target="_blank">DeepSeek AI</a>, working on multimodal pre-training and post-training for DeepSeek’s flagship foundation models.
       I am driven by the mission to expand the frontiers of machine intelligence and weave it into the fabric of everyday life, ultimately augmenting human potential.
     </p>
     <p>
@@ -56,7 +55,7 @@ academic_service:
 awards:
 - name: WAIC Yunfan Award (云帆奖)
   date: 2025
-- name: Standford World's Top 2% Scientists
+- name: Stanford World's Top 2% Scientists
   date: 2025
 - name: Outstanding Graduate, Peking University
   date: 2024
@@ -93,7 +92,7 @@ experience:
   logo: /assets/images/badges/baidu.png
   position: Research Intern, directed by Dr. <a href="https://jingdongwang2017.github.io/" target="_blank">Jingdong Wang</a>.
   date: Dec. 2021 - Dec. 2022
-- name: Microsoft Research Aisa (MSRA)
+- name: Microsoft Research Asia (MSRA)
   logo: /assets/images/badges/microsoft.png
   position: Research Intern, directed by Dr. <a href="https://jingdongwang2017.github.io/" target="_blank">Jingdong Wang</a>.
   date: Jun. 2020 - Dec. 2021
