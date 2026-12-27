@@ -1,4 +1,5 @@
 ---
+deepseek_role: Project co-lead
 title:          "DeepSeek-VL2: Mixture-of-Experts Vision-Language Models for Advanced Multimodal Understanding"
 date:           2024-12-14 00:00:00 +0800
 selected:       true

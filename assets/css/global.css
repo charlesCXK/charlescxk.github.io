@@ -112,3 +112,43 @@ div.lazy {
   margin-top: 5px;  /* 让内容和 "Abstract" 标题之间有一点空隙 */
   color: #555;      /* 可以设置一个比正文稍浅的颜色 */
 }
+.paper-entry .paper-figure{display:flex;align-items:center;justify-content:center;}
+.paper-entry .paper-figure a{display:block;width:100%}
+.paper-entry .paper-figure img{display:block;max-height:150px;object-fit:contain}
+.paper-entry .paper-body{min-width:0;overflow-wrap:anywhere}
+.paper-entry .abstract-links{display:flex;flex-wrap:wrap;column-gap:7px;line-height:1.6}
+.paper-entry .abstract-links a{display:inline-block;max-width:100%;color:#0069d9}
+.paper-entry .abstract-links a:hover{text-decoration:underline}
+.paper-entry .pub-abstract{margin-top:6px}
+.older-reports>summary{color:#0069d9;text-align:center;cursor:pointer;padding:12px;font-size:14px;font-weight:600}
+.older-reports .collapsed-copy span{font-weight:400;color:#5e6871;margin-left:8px}
+.older-reports:not([open]) .expanded-copy,.older-reports[open] .collapsed-copy{display:none}
+.older-reports[open]>summary{border-bottom:1px solid #e5e8eb}
+@media(max-width:767.98px){
+ .paper-entry>.row{padding:15px 16px;display:grid;grid-template-columns:clamp(76px,24vw,144px) minmax(0,1fr);gap:6px 12px;align-items:center}
+ .paper-entry .paper-body{display:contents}
+ .paper-entry .paper-figure{grid-row:1;grid-column:1}
+ .paper-entry .paper-body h5{grid-column:2;margin:0!important;font-size:1rem!important;line-height:1.3}
+ .paper-entry .paper-body>:not(h5){grid-column:1/-1}
+ .paper-entry .pub-abstract{margin-top:0}
+ .paper-entry .abstract-links{row-gap:3px;column-gap:8px}
+ .paper-entry .abstract-links a{padding:3px 0;font-size:13px}
+ .paper-entry .paper-figure img{max-height:99px}
+}
+.research-subheading{background:#f5f8fc;color:#344b64;margin:0;padding:9px 16px;letter-spacing:.01em;font-weight:700;font-size:.9rem;border-bottom:1px solid #e5ebf1}
+.project-info{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;margin:4px 0 5px;font-size:.8rem}
+.older-reports+.research-subheading{border-top:1px solid #e5ebf1}
+.spotlight-tag{padding:1px 7px;font-weight:700;line-height:1.45;border-radius:4px;white-space:nowrap;font-size:.77rem;background:#fff1cc;color:#845200}
+.role-note{color:#585f67;font-weight:400;font-style:normal}
+.core-legend{color:#585f67;white-space:nowrap;font-size:.96em}
+.paper-body sup{font-size:.83em;top:-.25em}
+.conference-name{font-weight:700;color:#243240}
+.figure-zoom{cursor:zoom-in}
+#full-figure{width:min(94vw,1200px);max-width:96vw;max-height:96vh;padding:14px;border:0;border-radius:12px;box-shadow:0 8px 40px #0003}
+#full-figure::backdrop{background:rgba(14,21,33,.72)}
+#full-figure header{display:flex;align-items:center;gap:12px;justify-content:space-between;margin-bottom:12px}
+#full-figure h2{margin:0;font-size:16px}
+#full-figure img{display:block;max-height:76vh;max-width:100%;height:auto;margin:0 auto}
+#full-figure button{font-size:16px;padding:7px 14px;background:#f0f3f7;border:0;border-radius:5px}
+#full-figure header a{margin-left:auto;white-space:nowrap;font-size:14px}
+@media(max-width:600px){#full-figure header{flex-wrap:wrap}#full-figure h2{width:100%}}

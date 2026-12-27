@@ -47,5 +47,31 @@
     <script src="{{ '/assets/js/common.js' | relative_url }}"></script>
     <script src="{{ '/assets/js/bubble_visual_hash.js' | relative_url }}"></script>
     <script src="{{ '/assets/js/semantic_scholar_citation_count.js' | relative_url }}"></script>
+<dialog id="full-figure" aria-labelledby="figure-title">
+  <header><h2 id="figure-title"></h2><a target="_blank" rel="noopener">Source</a><button type="button">Close</button></header>
+  <img alt="">
+</dialog>
+<script>
+(()=>{
+    const modal=document.getElementById('full-figure');
+    document.querySelectorAll('.paper-figure a.figure-zoom').forEach(link=>{
+        link.addEventListener('click',e=>{
+            if (e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||!modal.showModal) return;
+            e.preventDefault();
+            const img=link.querySelector('img');
+            const view=modal.querySelector('img');
+            view.src=img.src; view.alt=img.alt;
+            modal.querySelector('h2').textContent=img.alt;
+            const source=modal.querySelector('a');
+            source.href=link.href;
+            source.textContent=link.href.startsWith('https://arxiv.org/')?'View in paper':'Full image';
+            modal.showModal();
+        });
+    });
+    modal.querySelector('button').addEventListener('click',()=>modal.close());
+    modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});
+})();
+</script>
+
 </body>
 </html>

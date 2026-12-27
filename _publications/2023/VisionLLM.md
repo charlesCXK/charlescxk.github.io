@@ -31,6 +31,6 @@ authors:
   - Jifeng Dai
 links:
   Paper: https://arxiv.org/pdf/2305.11175.pdf
-  Code: https://github.com/OpenGVLab/VisionLLM
-  Demo: https://github.com/OpenGVLab/InternGPT
+  GitHub: https://github.com/OpenGVLab/VisionLLM
+  InternGPT: https://github.com/OpenGVLab/InternGPT
 ---

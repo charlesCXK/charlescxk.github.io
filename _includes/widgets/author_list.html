@@ -23,6 +23,9 @@
         {%- assign mark = "" -%}
     {%- endif -%}
 
+    {%- if include.core_contributors contains key -%}
+        {%- assign mark = '<sup>*</sup>' -%}
+    {%- endif -%}
     {%- assign info = site.data.authors[key] -%}
 
     {%- if info['name'] -%}

@@ -20,11 +20,28 @@ navbar_title: Home
     {% endif %}
 {% endif %}
 
+{% assign by_date = site.publications | sort: 'date' | reverse %}
+{% assign led = by_date | where_exp: "x", "x.deepseek_role" %}
+{% assign highlighted = by_date | where: "featured_report", true %}
+{% assign others = by_date | where: "featured_report", false %}
+<section class="my-3 p-0 bg-white shadow-sm rounded-xl" id="deepseek-reports">
+    <h6 class="border-bottom border-gray p-3 mb-0"><img src="/assets/images/badges/deepseek.png" style="width: 22px;" alt=""> Research at DeepSeek</h6>
+    <h3 class="research-subheading">Foundation Model Reports</h3>
+    {% for paper in highlighted %}
+        {% include widgets/publication_item.html item=paper %}
+    {% endfor %}
+    <details class="older-reports">
+        <summary><span class="collapsed-copy">{{ others.size }} more reports <span>V3.2 · V3 · V2</span></span><span class="expanded-copy">Show fewer reports</span></summary>
+        {% for paper in others %}
+            {% include widgets/publication_item.html item=paper hide_bottom_border=forloop.last %}
+        {% endfor %}
+    </details>
+    <h3 class="research-subheading">Multimodal Projects</h3>
+    {% for paper in led %}
+        {% include widgets/publication_item.html item=paper hide_bottom_border=forloop.last %}
+    {% endfor %}
+</section>
 {% if site.data.display.homepage.show_selected_publications %}
-    {% assign pubs = site.publications | sort: "date" | reverse | where: "selected", true %}
-    {% 
-        include widgets/publication_card.html 
-        publications=pubs
-        title='<i class="fas fa-star"></i> Selected Research Projects and Papers'
-    %}
+    {% assign pubs = by_date | where: "selected", true | where_exp: "paper", "paper.deepseek_role == nil" %}
+    {% include widgets/publication_card.html publications=pubs title='<i class="fas fa-star"></i> Selected Academic Papers' %}
 {% endif %}

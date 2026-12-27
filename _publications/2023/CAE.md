@@ -29,7 +29,7 @@ authors:
   - Gang Zeng
   - Jingdong Wang
 links:
-  Paper: https://arxiv.org/abs/2202.03026"
+  Paper: https://arxiv.org/abs/2202.03026
   Code: https://github.com/lxtGH/CAE
   Code2: https://github.com/Atten4Vis/CAE
   中文解读: https://zhuanlan.zhihu.com/p/531243540

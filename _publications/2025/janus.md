@@ -1,4 +1,6 @@
 ---
+pin_in_year: true
+deepseek_role: Project lead
 title:          "Janus-Series: Unified Multimodal Understanding and Generation Models"
 date:           2025-01-28 00:00:00 +0800
 selected:       true
